@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>부비 × 나만의 책</title>
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fbf7f0;font-family:"Malgun Gothic",system-ui,sans-serif;color:#1f2a44;text-align:center}
+.owl{width:110px;animation:b 1.2s ease-in-out infinite alternate}@keyframes b{to{transform:translateY(-8px)}}
+h1{font-size:26px;margin:14px 0 6px}p{font-size:18px;color:#6b7280;margin:6px}
+a.btn{display:none;margin-top:18px;padding:14px 28px;background:#c97b3f;color:#fff;border-radius:14px;font-size:20px;font-weight:700;text-decoration:none}
+</style></head><body><div>
+<svg class="owl" viewBox="0 0 130 140"><path d="M30 40 L40 16 L53 33 Z M100 40 L90 16 L77 33 Z" fill="#8a5a2b"/><ellipse cx="65" cy="70" rx="40" ry="44" fill="#a8743f"/><ellipse cx="65" cy="86" rx="24" ry="22" fill="#e9d3b0"/><g fill="#fff" stroke="#16181d" stroke-width="4"><circle cx="48" cy="54" r="14"/><circle cx="82" cy="54" r="14"/></g><path d="M62 54h6" stroke="#16181d" stroke-width="4"/><circle cx="48" cy="55" r="6.5" fill="#16181d"/><circle cx="82" cy="55" r="6.5" fill="#16181d"/><path d="M60 70 L70 70 L65 79 Z" fill="#f0a020"/><path d="M65 117 L45 106 L45 128 Z M65 117 L85 106 L85 128 Z" fill="#e8453c"/><circle cx="65" cy="117" r="5" fill="#b02a22"/></svg>
+<h1>부비 × 나만의 책</h1><p id="m">부비를 여는 중입니다…</p><a class="btn" id="go">부비 열기</a>
+</div><script>
+const R="jinstudy2024-ai/bubi",m=document.getElementById("m"),go=document.getElementById("go");
+async function get(){
+  try{const r=await fetch("https://api.github.com/repos/"+R+"/contents/url.txt?t="+Date.now(),{headers:{Accept:"application/vnd.github.raw"},cache:"no-store"});if(r.ok)return(await r.text()).trim()}catch(e){}
+  try{const r=await fetch("https://raw.githubusercontent.com/"+R+"/main/url.txt?t="+Date.now(),{cache:"no-store"});if(r.ok)return(await r.text()).trim()}catch(e){}
+  return "";
+}
+get().then(u=>{
+  if(!/^https:\/\//.test(u)){m.textContent="부비 주소를 못 찾았습니다. 잠시 뒤 새로고침해 주세요.";return}
+  go.href=u;go.style.display="inline-block";location.replace(u);
+});
+</script></body></html>
